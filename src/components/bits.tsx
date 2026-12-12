@@ -42,7 +42,7 @@ export function CountUp({ to, decimals = 0 }: { to: number; decimals?: number })
     const start = from.current, t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700
     let raf = 0
     const step = (t: number) => {
-      const k = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - (1 - k) ** 3
+      const k = dur ? Math.min(1, Math.max(0, (t - t0) / dur)) : 1, e = 1 - (1 - k) ** 3
       setV(start + (to - start) * e)
       if (k < 1) raf = requestAnimationFrame(step); else from.current = to
     }
