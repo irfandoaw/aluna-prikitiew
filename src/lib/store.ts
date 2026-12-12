@@ -14,7 +14,7 @@ export type Settings = {
   wife: string; husband: string; rs: string; rsMaps: string; phones: Phones
   rule: { interval: number; duration: number; window: number }; topic: string; messages: string[]
 }
-export type State = { settings: Settings; practice: boolean; real: Track; prac: Track; bag: BagItem[]; notifs: Notif[]; importedSetup?: string }
+export type State = { settings: Settings; practice: boolean; real: Track; prac: Track; bag: BagItem[]; notifs: Notif[]; importedSetup?: string; hideShare?: boolean }
 
 const uid = () => Math.random().toString(36).slice(2, 10)
 const randTopic = () => 'aluna-' + Array.from(crypto.getRandomValues(new Uint8Array(10)), b => 'abcdefghijkmnpqrstuvwxyz23456789'[b % 32]).join('')
@@ -56,6 +56,8 @@ export function setupLink(s: Settings = S.settings) {
   url.searchParams.set('setup', b64e(JSON.stringify({ wife, husband, rs, rsMaps, phones, rule, topic, messages })))
   return url.toString()
 }
+export const shareHref = (s: Settings = S.settings) =>
+  `https://wa.me/?text=${encodeURIComponent(`${s.wife || 'Sayang'}, buka link ini di Safari ya, lalu tekan Share → Add to Home Screen. Semua sudah aku setting 🤍\n\n${setupLink(s)}`)}`
 let justImported = false
 try {
   const raw = new URLSearchParams(location.search).get('setup')
@@ -170,6 +172,7 @@ export const removeBag = (id: string) => update(s => ({ ...s, bag: s.bag.filter(
 export const addBag = (cat: string, t: string) => update(s => ({ ...s, bag: [...s.bag, { id: uid(), cat, t, done: false }] }))
 export const resetBag = () => update(s => ({ ...s, bag: defaultBag() }))
 export const saveSettings = (settings: Settings) => update(s => ({ ...s, settings }))
+export const hideShareCard = () => update(s => ({ ...s, hideShare: true }))
 export const newTopic = () => update(s => ({ ...s, settings: { ...s.settings, topic: randTopic() } }))
 export const setPractice = (on: boolean) => update(s => ({ ...s, practice: on, prac: on ? s.prac : emptyTrack(), notifs: on ? s.notifs : s.notifs }))
 export const clearHistory = () => update(s => (s.practice ? { ...s, prac: emptyTrack(), notifs: s.notifs.filter(n => !n.practice) } : { ...s, real: emptyTrack() }))

@@ -7,7 +7,7 @@ import { Progress } from '@/components/ui/progress'
 import { CountUp, PracticeBanner, Ring, useTick } from '@/components/bits'
 import { Tips } from '@/components/Tips'
 import { BABY, pregnancy } from '@/lib/data'
-import { journey, simulate, stats, tapContraction, track, useStore, wifeName } from '@/lib/store'
+import { hideShareCard, journey, shareHref, simulate, stats, tapContraction, track, useStore, wifeName } from '@/lib/store'
 import { MIN, ago, cn, hhmm, mmss } from '@/lib/utils'
 
 export function Home({ openSettings, goSOS }: { openSettings: () => void; goSOS: () => void }) {
@@ -15,7 +15,9 @@ export function Home({ openSettings, goSOS }: { openSettings: () => void; goSOS:
   useTick(1000)
   const t = track(s), st = stats(t, s.settings.rule), r = s.settings.rule
   const p = pregnancy()
-  const needsSetup = !s.settings.phones.suami || !s.settings.phones.mertua || !s.settings.husband
+  const missing = [!s.settings.phones.suami && 'nomor suami', !s.settings.phones.mertua && 'nomor Ibu'].filter(Boolean) as string[]
+  const needsSetup = missing.length > 0
+  const showShare = !needsSetup && !s.importedSetup && !s.hideShare
   const last = t.list[t.list.length - 1]
 
   return (
@@ -40,8 +42,21 @@ export function Home({ openSettings, goSOS }: { openSettings: () => void; goSOS:
           className="relative mb-4 overflow-hidden rounded-xl2 bg-gradient-to-br from-rose to-lav p-4 text-white shadow-glow">
           <Sparkles className="absolute -right-2 -top-2 size-20 opacity-20" />
           <div className="text-lg font-black">Lengkapi dulu, yuk 🌷</div>
-          <p className="mt-0.5 mb-3 text-sm opacity-90">Isi nomor penting dan sambungkan kabar ke suami. Cukup sekali.</p>
+          <p className="mt-0.5 mb-3 text-sm opacity-90">Yang belum diisi: {missing.join(' dan ')}. Cukup sekali.</p>
           <Button variant="white" className="w-full text-rose" onClick={openSettings}>Buka Pengaturan</Button>
+        </motion.div>
+      )}
+
+      {showShare && (
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+          className="relative mb-4 overflow-hidden rounded-xl2 bg-gradient-to-br from-lav to-rose p-4 text-white shadow-glow">
+          <Send className="absolute -right-3 -top-3 size-20 opacity-15" />
+          <div className="text-lg font-black">Kirim app ke istri 💌</div>
+          <p className="mt-0.5 mb-3 text-sm opacity-90">Semua nama, nomor, dan kanal kabar ikut terpasang. Istri cukup buka link lalu Add to Home Screen.</p>
+          <div className="grid grid-cols-[1fr_auto] gap-2">
+            <Button asChild variant="white" className="text-lav"><a href={shareHref(s.settings)} target="_blank" rel="noopener"><Send /> Kirim via WhatsApp</a></Button>
+            <Button variant="white" className="bg-white/20 text-white shadow-none" onClick={hideShareCard}>Nanti</Button>
+          </div>
         </motion.div>
       )}
 
@@ -50,7 +65,7 @@ export function Home({ openSettings, goSOS }: { openSettings: () => void; goSOS:
           <motion.div key="met" initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
             className="mb-4 rounded-xl2 bg-gradient-to-br from-bad to-[#F2667C] p-4 text-white shadow-[0_18px_40px_-14px_var(--bad)]">
             <div className="flex items-center gap-2 text-xl font-black"><motion.span animate={{ rotate: [0, -12, 12, 0] }} transition={{ repeat: Infinity, duration: 1.4 }}><Siren className="size-6" /></motion.span> Waktunya ke RS</div>
-            <p className="mt-1 mb-3 text-[15px] opacity-95">Pola {r.interval}-{r.duration}-1 sudah tercapai. Suami sudah dikabari. Bawa tas, hubungi mertua.</p>
+            <p className="mt-1 mb-3 text-[15px] opacity-95">Pola {r.interval}-{r.duration}-1 sudah tercapai. Suami sudah dikabari. Bawa tas, hubungi Ibu.</p>
             <div className="grid grid-cols-2 gap-2.5">
               <Button variant="white" onClick={() => journey('go')}><Car /> Berangkat</Button>
               <Button variant="white" onClick={goSOS}>Darurat</Button>
@@ -59,7 +74,7 @@ export function Home({ openSettings, goSOS }: { openSettings: () => void; goSOS:
         ) : st.near ? (
           <motion.div key="near" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mb-4 rounded-xl2 bg-warn-soft p-4 ring-1 ring-warn/30">
             <div className="text-lg font-black">Makin teratur 🌙</div>
-            <p className="text-sm text-muted">Jarak & durasi sudah sesuai selama {Math.round(st.cover / MIN)} menit. Siapkan tas dan kabari mertua.</p>
+            <p className="text-sm text-muted">Jarak & durasi sudah sesuai selama {Math.round(st.cover / MIN)} menit. Siapkan tas dan kabari Ibu.</p>
           </motion.div>
         ) : null}
       </AnimatePresence>

@@ -18,8 +18,8 @@ export function Emergency() {
   const people = [
     { em: '🏥', nm: `IGD ${rs}`, ph: p.igd, wa: false, tone: 'bg-bad-soft' },
     { em: '👩‍⚕️', nm: 'Bidan / Dokter', ph: p.bidan, wa: true, tone: 'bg-lav-soft' },
-    { em: '👵', nm: 'Mertua', sub: 'pendamping utama', ph: p.mertua, wa: true, tone: 'bg-rose-soft' },
-    { em: '🤱', nm: `Ibu ${s.settings.husband || 'suami'}`, sub: 'cadangan', ph: p.ibu, wa: true, tone: 'bg-warn-soft' },
+    { em: '👵', nm: 'Ibu', sub: 'pendamping utama', ph: p.mertua, wa: true, tone: 'bg-rose-soft' },
+    { em: '🤱', nm: 'Mamah', sub: 'cadangan', ph: p.ibu, wa: true, tone: 'bg-warn-soft' },
     { em: '💙', nm: s.settings.husband || 'Suami', ph: p.suami, wa: true, tone: 'bg-lav-soft' },
   ]
   const family = `https://wa.me/?text=${encodeURIComponent(`${s.practice ? '[LATIHAN] ' : ''}Kabar dari ${wifeName(s)}: kontraksi sudah dimulai. ${summaryText(stats())} Mohon bersiap ya 🙏`)}`
@@ -81,7 +81,7 @@ export function Emergency() {
       <Sheet open={!!open} onOpenChange={o => !o && setOpen(null)} title={open || ''} description={`Suami sudah dikabari. Jangan menunggu, segera ke ${rs}.`}>
         <div className="grid gap-2.5">
           {p.igd && <Button asChild variant="destructive" size="lg"><a href={telHref(p.igd)}><Phone /> Telepon IGD</a></Button>}
-          {p.mertua && <Button asChild size="lg"><a href={telHref(p.mertua)}><Phone /> Telepon mertua</a></Button>}
+          {p.mertua && <Button asChild size="lg"><a href={telHref(p.mertua)}><Phone /> Telepon Ibu</a></Button>}
           {p.bidan && <Button asChild variant="lav" size="lg"><a href={telHref(p.bidan)}><Phone /> Telepon bidan / dokter</a></Button>}
           <Button asChild variant="secondary" size="lg"><a href={mapsHref(s.settings.rsMaps || rs)} target="_blank" rel="noopener"><MapPin /> Maps ke RS</a></Button>
           <Button variant="ok" size="lg" onClick={() => { journey('go'); setOpen(null) }}><Car /> Saya berangkat sekarang</Button>

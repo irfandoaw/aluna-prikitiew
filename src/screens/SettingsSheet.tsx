@@ -5,10 +5,10 @@ import { Card } from '@/components/ui/card'
 import { Input, Label, Textarea } from '@/components/ui/input'
 import { Sheet } from '@/components/ui/sheet'
 import { SectionTitle, useConfirm } from '@/components/bits'
-import { getState, newTopic, notify, saveSettings, setPractice, setupLink, toast, useStore, wipeAll, type Settings } from '@/lib/store'
+import { getState, newTopic, notify, saveSettings, setPractice, setupLink, shareHref, toast, useStore, wipeAll, type Settings } from '@/lib/store'
 import { wa62 } from '@/lib/utils'
 
-const PHONES = [['suami', 'Suami'], ['mertua', 'Mertua (pendamping utama)'], ['ibu', 'Ibu suami (cadangan)'], ['bidan', 'Bidan / dokter'], ['igd', 'IGD rumah sakit']] as const
+const PHONES = [['suami', 'Suami'], ['mertua', 'Ibu (pendamping utama)'], ['ibu', 'Mamah (cadangan)'], ['bidan', 'Bidan / dokter'], ['igd', 'IGD rumah sakit']] as const
 
 export function SettingsSheet({ open, onOpenChange, onPractice }: { open: boolean; onOpenChange: (o: boolean) => void; onPractice: () => void }) {
   const saved = useStore(s => s.settings)
@@ -29,6 +29,16 @@ export function SettingsSheet({ open, onOpenChange, onPractice }: { open: boolea
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange} title="Pengaturan" description="Cukup diisi sekali. Semua tersimpan di HP ini.">
+      <SectionTitle>Kirim ke istri</SectionTitle>
+      <Card className="mb-2 bg-gradient-to-br from-lav-soft to-rose-soft">
+        <div className="mb-1.5 flex items-center gap-2 font-extrabold"><Link2 className="size-5 text-lav" /> Link setup</div>
+        <p className="mb-3 text-sm text-muted">Isi semua di bawah lalu <b className="text-ink">Simpan</b>, setelah itu kirim link ini ke istri: cukup dibuka di Safari lalu Add to Home Screen, semua nama, nomor, dan kanal kabar langsung terpasang. Jangan bagikan ke orang lain karena berisi nomor telepon.</p>
+        <div className="grid grid-cols-2 gap-2">
+          <Button asChild variant="lav"><a href={shareHref(saved)} target="_blank" rel="noopener"><Send /> Kirim via WA</a></Button>
+          <Button variant="secondary" onClick={() => navigator.clipboard?.writeText(setupLink(saved)).then(() => toast('Link disalin'), () => toast('Gagal menyalin'))}><Copy /> Salin link</Button>
+        </div>
+      </Card>
+
       <form onSubmit={submit}>
         <SectionTitle>Nama panggilan</SectionTitle>
         <div className="grid grid-cols-2 gap-2.5">
@@ -53,16 +63,6 @@ export function SettingsSheet({ open, onOpenChange, onPractice }: { open: boolea
         <Label text="Satu kalimat per baris"><Textarea value={msgs} onChange={e => setMsgs(e.target.value)} /></Label>
         <Button type="submit" size="lg" className="sticky bottom-2 z-10 w-full">Simpan</Button>
       </form>
-
-      <SectionTitle>Untuk suami: setup HP istri dari jauh</SectionTitle>
-      <Card className="bg-gradient-to-br from-lav-soft to-rose-soft">
-        <div className="mb-1.5 flex items-center gap-2 font-extrabold"><Link2 className="size-5 text-lav" /> Link setup</div>
-        <p className="mb-3 text-sm text-muted">Isi semua di atas lalu <b className="text-ink">Simpan</b>. Kirim link ini ke istri: cukup dibuka di Safari lalu Add to Home Screen, semua nama, nomor, dan kanal kabar langsung terpasang. Jangan bagikan ke orang lain karena berisi nomor telepon.</p>
-        <div className="grid grid-cols-2 gap-2">
-          <Button asChild variant="lav"><a href={`https://wa.me/?text=${encodeURIComponent(`${saved.wife || 'Sayang'}, buka link ini di Safari ya, lalu tekan Share → Add to Home Screen. Semua sudah aku setting 🤍\n\n${setupLink(saved)}`)}`} target="_blank" rel="noopener"><Send /> Kirim via WA</a></Button>
-          <Button variant="secondary" onClick={() => navigator.clipboard?.writeText(setupLink(saved)).then(() => toast('Link disalin'), () => toast('Gagal menyalin'))}><Copy /> Salin link</Button>
-        </div>
-      </Card>
 
       <SectionTitle>Kabar otomatis ke suami</SectionTitle>
       <Card>

@@ -1,4 +1,4 @@
-const CACHE = 'aluna-v1.1-1';
+const CACHE = 'aluna-v1.2-1';
 self.addEventListener('install', e => {
   e.waitUntil(fetch('./asset-manifest.json').then(r => r.json()).catch(() => []).then(list =>
     caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', ...list]))));
