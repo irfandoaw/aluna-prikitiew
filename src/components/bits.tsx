@@ -37,7 +37,7 @@ export function Ring({ value, size = 56, stroke = 6, className, track = 'var(--b
 
 export function CountUp({ to, decimals = 0 }: { to: number; decimals?: number }) {
   const [v, setV] = useState(to)
-  const from = useRef(0)
+  const from = useRef(to)
   useEffect(() => {
     const start = from.current, t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700
     let raf = 0
