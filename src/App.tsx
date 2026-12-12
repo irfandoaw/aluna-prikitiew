@@ -7,7 +7,7 @@ import { Emergency } from '@/screens/Emergency'
 import { Bag } from '@/screens/Bag'
 import { History } from '@/screens/History'
 import { SettingsSheet } from '@/screens/SettingsSheet'
-import { track, useStore } from '@/lib/store'
+import { consumeImported, toast, track, useStore } from '@/lib/store'
 import { cn } from '@/lib/utils'
 
 const TABS = [
@@ -35,6 +35,7 @@ export default function App() {
   const [settings, setSettings] = useState(false)
   const running = useStore(s => !!track(s).current)
   useWakeLock(running)
+  useEffect(() => { if (consumeImported()) setTimeout(() => toast('Pengaturan dari suami sudah terpasang 🤍'), 600) }, [])
   const go = (t: Tab) => { setTab(t); window.scrollTo({ top: 0 }) }
 
   return (

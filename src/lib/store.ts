@@ -14,7 +14,7 @@ export type Settings = {
   wife: string; husband: string; rs: string; rsMaps: string; phones: Phones
   rule: { interval: number; duration: number; window: number }; topic: string; messages: string[]
 }
-export type State = { settings: Settings; practice: boolean; real: Track; prac: Track; bag: BagItem[]; notifs: Notif[] }
+export type State = { settings: Settings; practice: boolean; real: Track; prac: Track; bag: BagItem[]; notifs: Notif[]; importedSetup?: string }
 
 const uid = () => Math.random().toString(36).slice(2, 10)
 const randTopic = () => 'aluna-' + Array.from(crypto.getRandomValues(new Uint8Array(10)), b => 'abcdefghijkmnpqrstuvwxyz23456789'[b % 32]).join('')
@@ -46,6 +46,28 @@ function load(): State {
 }
 
 let S: State = load()
+
+/* ---------- setup link (husband fills settings, wife opens one link) ---------- */
+const b64e = (str: string) => btoa(String.fromCharCode(...new TextEncoder().encode(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+const b64d = (str: string) => new TextDecoder().decode(Uint8Array.from(atob(str.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))
+export function setupLink(s: Settings = S.settings) {
+  const { wife, husband, rs, rsMaps, phones, rule, topic, messages } = s
+  const url = new URL(location.href); url.hash = ''; url.search = ''
+  url.searchParams.set('setup', b64e(JSON.stringify({ wife, husband, rs, rsMaps, phones, rule, topic, messages })))
+  return url.toString()
+}
+let justImported = false
+try {
+  const raw = new URLSearchParams(location.search).get('setup')
+  // Import once per link, so later edits on the wife's phone are kept.
+  if (raw && raw.slice(0, 64) !== S.importedSetup) {
+    const d = JSON.parse(b64d(raw))
+    S = { ...S, importedSetup: raw.slice(0, 64), settings: { ...S.settings, ...d, phones: { ...S.settings.phones, ...d.phones }, rule: { ...S.settings.rule, ...d.rule } } }
+    try { localStorage.setItem(KEY, JSON.stringify(S)) } catch {}
+    justImported = true
+  }
+} catch {}
+export const consumeImported = () => { const v = justImported; justImported = false; return v }
 const subs = new Set<() => void>()
 function commit(next: State) {
   S = next

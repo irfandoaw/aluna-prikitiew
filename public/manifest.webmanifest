@@ -1,7 +1,6 @@
 {
   "name": "Aluna Prikitiew",
   "short_name": "Aluna",
-  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FFF5F5",

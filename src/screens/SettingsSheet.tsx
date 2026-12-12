@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import { BellRing, FlaskConical, Hand, RefreshCw, Send, ShieldCheck, Trash2 } from 'lucide-react'
+import { BellRing, Copy, FlaskConical, Hand, Link2, RefreshCw, Send, ShieldCheck, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input, Label, Textarea } from '@/components/ui/input'
 import { Sheet } from '@/components/ui/sheet'
 import { SectionTitle, useConfirm } from '@/components/bits'
-import { getState, newTopic, notify, saveSettings, setPractice, toast, useStore, wipeAll, type Settings } from '@/lib/store'
+import { getState, newTopic, notify, saveSettings, setPractice, setupLink, toast, useStore, wipeAll, type Settings } from '@/lib/store'
 import { wa62 } from '@/lib/utils'
 
 const PHONES = [['suami', 'Suami'], ['mertua', 'Mertua (pendamping utama)'], ['ibu', 'Ibu suami (cadangan)'], ['bidan', 'Bidan / dokter'], ['igd', 'IGD rumah sakit']] as const
@@ -54,10 +54,21 @@ export function SettingsSheet({ open, onOpenChange, onPractice }: { open: boolea
         <Button type="submit" size="lg" className="sticky bottom-2 z-10 w-full">Simpan</Button>
       </form>
 
+      <SectionTitle>Untuk suami: setup HP istri dari jauh</SectionTitle>
+      <Card className="bg-gradient-to-br from-lav-soft to-rose-soft">
+        <div className="mb-1.5 flex items-center gap-2 font-extrabold"><Link2 className="size-5 text-lav" /> Link setup</div>
+        <p className="mb-3 text-sm text-muted">Isi semua di atas lalu <b className="text-ink">Simpan</b>. Kirim link ini ke istri: cukup dibuka di Safari lalu Add to Home Screen, semua nama, nomor, dan kanal kabar langsung terpasang. Jangan bagikan ke orang lain karena berisi nomor telepon.</p>
+        <div className="grid grid-cols-2 gap-2">
+          <Button asChild variant="lav"><a href={`https://wa.me/?text=${encodeURIComponent(`${saved.wife || 'Sayang'}, buka link ini di Safari ya, lalu tekan Share → Add to Home Screen. Semua sudah aku setting 🤍\n\n${setupLink(saved)}`)}`} target="_blank" rel="noopener"><Send /> Kirim via WA</a></Button>
+          <Button variant="secondary" onClick={() => navigator.clipboard?.writeText(setupLink(saved)).then(() => toast('Link disalin'), () => toast('Gagal menyalin'))}><Copy /> Salin link</Button>
+        </div>
+      </Card>
+
       <SectionTitle>Kabar otomatis ke suami</SectionTitle>
       <Card>
         <div className="mb-2 flex items-center gap-2 font-extrabold"><BellRing className="size-5 text-lav" /> Kanal rahasia ntfy</div>
         <p className="mb-2 text-sm text-muted">Suami pasang app <b className="text-ink">ntfy</b> (gratis di App Store), lalu langganan nama kanal ini:</p>
+        <Button asChild variant="outline" size="sm" className="mb-2 w-full"><a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">Buka ntfy di App Store</a></Button>
         <div className="rounded-2xl bg-bg p-3 font-mono text-sm break-all select-all">{saved.topic}</div>
         <div className="mt-2.5 grid grid-cols-2 gap-2">
           <Button asChild variant="lav"><a href={invite} target="_blank" rel="noopener"><Send /> Kirim ke suami</a></Button>
