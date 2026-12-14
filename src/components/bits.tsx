@@ -89,12 +89,13 @@ export function Toaster() {
   )
 }
 
+// Static on purpose: animating blurred layers repaints every frame on iPhone.
 export function Blobs() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <motion.div className="absolute -top-24 -left-20 size-80 rounded-full bg-rose/25 blur-3xl" animate={{ x: [0, 30, 0], y: [0, 20, 0] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} />
-      <motion.div className="absolute -top-10 -right-24 size-72 rounded-full bg-lav/25 blur-3xl" animate={{ x: [0, -25, 0], y: [0, 30, 0] }} transition={{ duration: 17, repeat: Infinity, ease: 'easeInOut' }} />
-      <motion.div className="absolute top-[45%] -left-28 size-72 rounded-full bg-peach/20 blur-3xl" animate={{ x: [0, 20, 0] }} transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut' }} />
+      <div className="absolute -top-24 -left-20 size-80 rounded-full bg-rose/25 blur-3xl" />
+      <div className="absolute -top-10 -right-24 size-72 rounded-full bg-lav/25 blur-3xl" />
+      <div className="absolute top-[45%] -left-28 size-72 rounded-full bg-peach/20 blur-3xl" />
     </div>
   )
 }

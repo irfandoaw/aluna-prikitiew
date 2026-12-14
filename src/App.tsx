@@ -59,7 +59,7 @@ export default function App() {
               const act = tab === id, sos = id === 'sos'
               return (
                 <button key={id} onClick={() => go(id)} aria-current={act ? 'page' : undefined}
-                  className={cn('relative flex flex-col items-center gap-0.5 rounded-[20px] py-2 text-[11.5px] font-extrabold transition-colors', act ? (sos ? 'text-bad' : 'text-rose') : 'text-muted')}>
+                  className={cn('relative flex flex-col items-center gap-0.5 rounded-[20px] py-2 text-xs font-extrabold transition-colors', act ? (sos ? 'text-bad' : 'text-rose') : 'text-muted')}>
                   {act && <motion.span layoutId="tab-pill" className={cn('absolute inset-0 rounded-[20px]', sos ? 'bg-bad-soft' : 'bg-rose-soft')} transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
                   <motion.span className="relative" animate={act ? { y: [0, -3, 0] } : {}} transition={{ duration: .35 }}><Icon className="size-6" strokeWidth={act ? 2.4 : 2} /></motion.span>
                   <span className="relative">{label}</span>

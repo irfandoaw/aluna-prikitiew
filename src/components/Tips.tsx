@@ -22,13 +22,13 @@ export function Tips() {
         {tips.map(([em, title, body], k) => (
           <motion.article key={title} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: k * .08 }}
             className={cn('relative min-w-0 shrink-0 basis-[78%] snap-start overflow-hidden rounded-xl2 bg-gradient-to-br p-4 shadow-soft', TONES[k % 3])}>
-            <motion.div className="mb-2 grid size-12 place-items-center rounded-2xl bg-card text-2xl shadow-sm" animate={{ rotate: [0, -6, 6, 0] }} transition={{ duration: 4, repeat: Infinity, delay: k }}>{em}</motion.div>
+            <div className="mb-2 grid size-12 place-items-center rounded-2xl bg-card text-2xl shadow-sm">{em}</div>
             <div className="text-[16px] font-black">{title}</div>
             <p className="mt-0.5 text-sm leading-snug text-ink/75">{body}</p>
           </motion.article>
         ))}
       </div>
-      <p className="px-1 text-[11px] text-muted">Info umum. Selalu ikuti arahan dokter/bidan.</p>
+      <p className="px-1 text-xs text-muted">Info umum. Selalu ikuti arahan dokter/bidan.</p>
     </section>
   )
 }

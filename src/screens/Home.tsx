@@ -12,8 +12,9 @@ import { MIN, ago, cn, hhmm, mmss } from '@/lib/utils'
 
 export function Home({ openSettings, goSOS }: { openSettings: () => void; goSOS: () => void }) {
   const s = useStore(x => x)
-  useTick(1000)
-  const t = track(s), st = stats(t, s.settings.rule), r = s.settings.rule
+  const t = track(s)
+  useTick(t.current ? 1000 : 30_000) // per-second only while timing
+  const st = stats(t, s.settings.rule), r = s.settings.rule
   const p = pregnancy()
   const missing = [!s.settings.phones.suami && 'nomor suami', !s.settings.phones.mertua && 'nomor Ibu'].filter(Boolean) as string[]
   const needsSetup = missing.length > 0
@@ -25,7 +26,7 @@ export function Home({ openSettings, goSOS }: { openSettings: () => void; goSOS:
       {/* header */}
       <header className="mb-5 flex items-center gap-3.5">
         <Ring value={p.progress} size={62} stroke={6}>
-          <div className="text-center leading-none"><div className="text-lg font-black">{p.week}</div><div className="text-[9px] font-bold text-muted">MINGGU</div></div>
+          <div className="text-center leading-none"><div className="text-lg font-black">{p.week}</div><div className="text-[10px] font-bold text-muted">minggu</div></div>
         </Ring>
         <div className="min-w-0 flex-1">
           <div className="text-sm font-semibold text-muted">Hai, {wifeName(s)} 👋</div>
@@ -112,7 +113,7 @@ function Stat({ icon, label, value, ok }: { icon: React.ReactNode; label: string
     <div className={cn('rounded-2xl p-2.5 text-center transition-colors [&_svg]:mx-auto [&_svg]:mb-1 [&_svg]:size-4', ok ? 'bg-ok-soft text-ok' : 'bg-bg text-muted')}>
       {icon}
       <motion.div key={value} initial={{ y: 6, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className={cn('tabular text-xl font-black', ok ? 'text-ok' : 'text-ink')}>{value}</motion.div>
-      <div className="text-[11px] font-bold">{label}</div>
+      <div className="text-xs font-bold">{label}</div>
     </div>
   )
 }
@@ -122,7 +123,6 @@ function NotifLine() {
   return (
     <div className="mt-3 flex items-center gap-2 text-[13px] font-semibold text-muted">
       <span className={cn('relative flex size-2.5', n?.ok === false ? 'text-bad' : 'text-ok')}>
-        <span className="absolute inline-flex size-full animate-ping rounded-full bg-current opacity-50" />
         <span className="relative inline-flex size-2.5 rounded-full bg-current" />
       </span>
       <Send className="size-3.5" />
@@ -138,9 +138,9 @@ function ContractionButton({ running, target }: { running: number | null; target
   return (
     <div className="relative my-3 grid place-items-center">
       {/* ripples */}
-      {[0, 1, 2].map(i => (
-        <motion.span key={i} aria-hidden className={cn('absolute aspect-square w-[min(66vw,250px)] rounded-full border-2', running ? 'border-lav/60' : 'border-rose/40')}
-          animate={{ scale: [1, 1.35], opacity: [0.6, 0] }} transition={{ duration: running ? 2.4 : 3.6, repeat: Infinity, delay: i * (running ? 0.8 : 1.2), ease: 'easeOut' }} />
+      {running && [0, 1, 2].map(i => (
+        <motion.span key={i} aria-hidden className="absolute aspect-square w-[min(66vw,250px)] rounded-full border-2 border-lav/60"
+          animate={{ scale: [1, 1.35], opacity: [0.6, 0] }} transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.8, ease: 'easeOut' }} />
       ))}
       <motion.button onClick={() => { tapContraction(); navigator.vibrate?.(30) }}
         whileTap={{ scale: 0.94 }} animate={running ? { scale: [1, 1.03, 1] } : { scale: [1, 1.02, 1] }}
@@ -194,7 +194,7 @@ function BabyCard() {
   return (
     <Card className="mb-4 grid grid-cols-[96px_minmax(0,1fr)] items-center gap-3.5 overflow-hidden">
       <div className="relative grid h-24 place-items-center rounded-[20px] bg-[radial-gradient(circle_at_50%_40%,var(--rose-soft),var(--bg))]" aria-hidden>
-        <motion.span className="absolute top-1.5 right-2 text-[13px]" animate={{ scale: [1, 1.3, 1, 1.2, 1] }} transition={{ duration: 1.1, repeat: Infinity }}>💗</motion.span>
+        <span className="absolute top-1.5 right-2 text-[13px]">💗</span>
         <AnimatePresence mode="popLayout">
           <motion.span key={w} style={{ fontSize: fs, lineHeight: 1 }}
             initial={{ scale: 0.3, rotate: -18, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} exit={{ scale: 0.3, opacity: 0 }}
@@ -223,7 +223,7 @@ function BabyCard() {
           <motion.i className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-rose to-lav" initial={false} animate={{ width: `${pct}%` }} transition={{ type: 'spring', stiffness: 120, damping: 16 }} />
           <motion.span className="absolute top-1/2 -mt-[7px] -ml-[7px] size-3.5 rounded-full border-[3px] border-rose bg-white" initial={false} animate={{ left: `${pct}%` }} transition={{ type: 'spring', stiffness: 120, damping: 16 }} />
         </div>
-        <div className="mt-1 flex justify-between text-[11px] font-semibold text-muted"><span>27 mgg</span><span>HPL · 40 mgg</span></div>
+        <div className="mt-1 flex justify-between text-xs font-semibold text-muted"><span>27 mgg</span><span>HPL · 40 mgg</span></div>
       </div>
     </Card>
   )

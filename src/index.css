@@ -27,7 +27,7 @@
 }
 
 :root {
-  --bg: #FFF6F6; --bg-2: #FDE8EE; --card: #FFFFFF; --ink: #3A2537; --muted: #957E90; --line: #F4E1E6;
+  --bg: #FFF6F6; --bg-2: #FDE8EE; --card: #FFFFFF; --ink: #3A2537; --muted: #7A6276; --line: #F4E1E6;
   --rose: #F0668A; --rose-soft: #FDE3EA; --lav: #9B86EC; --lav-soft: #ECE6FD; --peach: #FFB59E;
   --ok: #2FA47D; --ok-soft: #E0F4EC; --warn: #E39B2D; --warn-soft: #FDF1DC; --bad: #E2445C; --bad-soft: #FDE5E9;
   color-scheme: light;
@@ -48,11 +48,11 @@ body {
   -webkit-user-select: none; user-select: none; overscroll-behavior: none;
 }
 input, textarea { -webkit-user-select: text; user-select: text; font-size: 16px; }
-button { cursor: pointer; }
+button, a { cursor: pointer; touch-action: manipulation; }
 .tabular { font-variant-numeric: tabular-nums; }
 .pt-safe { padding-top: calc(env(safe-area-inset-top) + 14px); }
 .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 8px); }
-.glass { background: color-mix(in srgb, var(--card) 94%, transparent); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); }
+.glass { background: color-mix(in srgb, var(--card) 96%, transparent); }
 .stripes { background-image: repeating-linear-gradient(135deg, var(--lav-soft) 0 10px, transparent 10px 20px); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
 @keyframes fade { from { opacity: 0 } to { opacity: 1 } }

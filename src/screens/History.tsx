@@ -33,7 +33,7 @@ export function History() {
       {days.map(([day, arr]) => (
         <Card key={day} className="mb-4">
           <CardTitle className="mb-2 capitalize">{day}</CardTitle>
-          <div className="grid grid-cols-[3.2rem_minmax(0,1fr)_3.4rem] gap-x-3 pb-1 text-[11px] font-extrabold text-muted"><span>MULAI</span><span>DURASI</span><span className="text-right">JARAK</span></div>
+          <div className="grid grid-cols-[3.2rem_minmax(0,1fr)_3.4rem] gap-x-3 pb-1 text-xs font-extrabold text-muted"><span>MULAI</span><span>DURASI</span><span className="text-right">JARAK</span></div>
           {arr.slice().reverse().map((c, i) => {
             const dur = c.end - c.start
             return (
